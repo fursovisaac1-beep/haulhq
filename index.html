@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HaulHQ — Hotshot Business Command Center</title>
+<meta name="theme-color" content="#0b0e13">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HaulHQ">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ============ SIDEBAR ============ -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar(false)"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 17h4V6a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h2"/>
+          <path d="M14 8h4l3.42 3.42A2 2 0 0 1 22 12.83V16a1 1 0 0 1-1 1h-1"/>
+          <circle cx="7.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-name">Haul<span>HQ</span></div>
+        <div class="brand-sub">HOTSHOT EDITION</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-group">Operations</div>
+      <button class="nav-item active" data-view="dashboard" onclick="navigate('dashboard')"><span class="nav-icon" data-icon="dashboard"></span>Dashboard</button>
+      <button class="nav-item" data-view="loads" onclick="navigate('loads')"><span class="nav-icon" data-icon="truck"></span>Loads &amp; Revenue</button>
+      <button class="nav-item" data-view="expenses" onclick="navigate('expenses')"><span class="nav-icon" data-icon="receipt"></span>Expenses</button>
+      <button class="nav-item" data-view="fuel" onclick="navigate('fuel')"><span class="nav-icon" data-icon="fuel"></span>Fuel &amp; IFTA</button>
+      <button class="nav-item" data-view="maintenance" onclick="navigate('maintenance')"><span class="nav-icon" data-icon="wrench"></span>Maintenance</button>
+      <div class="nav-group">Insights</div>
+      <button class="nav-item" data-view="reports" onclick="navigate('reports')"><span class="nav-icon" data-icon="chart"></span>Reports &amp; Taxes</button>
+      <button class="nav-item" data-view="calculators" onclick="navigate('calculators')"><span class="nav-icon" data-icon="calculator"></span>Calculators</button>
+      <div class="nav-spacer"></div>
+      <button class="nav-item" data-view="settings" onclick="navigate('settings')"><span class="nav-icon" data-icon="settings"></span>Settings &amp; Data</button>
+    </nav>
+
+    <div class="sidebar-footer" id="sidebarFooter"></div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn hamburger" onclick="toggleSidebar()" title="Menu"><span data-icon="menu"></span></button>
+      <h1 class="page-title" id="pageTitle">Dashboard</h1>
+      <div class="topbar-actions">
+        <div class="quick-add-wrap">
+          <button class="btn btn-primary" id="quickAddBtn" onclick="quickAddToggle(event)"><span data-icon="plus"></span><span class="hide-sm">Quick Add</span></button>
+          <div class="dropdown" id="quickAddMenu">
+            <button onclick="quickAdd('load')"><span data-icon="truck"></span>New Load</button>
+            <button onclick="quickAdd('fuel')"><span data-icon="fuel"></span>Fuel Stop</button>
+            <button onclick="quickAdd('expense')"><span data-icon="receipt"></span>Expense</button>
+            <button onclick="quickAdd('service')"><span data-icon="wrench"></span>Service / Repair</button>
+          </div>
+        </div>
+        <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle theme"><span data-icon="moon"></span></button>
+      </div>
+    </header>
+    <main class="view" id="view"></main>
+  </div>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+
+<datalist id="stateList"></datalist>
+<datalist id="brokerList"></datalist>
+<datalist id="vendorList"></datalist>
+
+<script src="js/utils.js"></script>
+<script src="js/store.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/loads.js"></script>
+<script src="js/expenses.js"></script>
+<script src="js/fuel.js"></script>
+<script src="js/maintenance.js"></script>
+<script src="js/reports.js"></script>
+<script src="js/calculators.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/app.js"></script>
+<script>
+/* install the offline service worker (only when served over http/https) */
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
